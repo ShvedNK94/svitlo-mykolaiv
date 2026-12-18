@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>Svitlo Миколаїв</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#111827;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{text-align:center;margin:20px 0 30px}
+.logo{font-size:48px}
+h1{color:#facc15;margin:8px}
+p{color:#9ca3af}
+.card{
+ background:#1f2937;padding:20px;
+ border-radius:18px;margin:15px 0;
+}
+label{display:block;margin-bottom:10px}
+select{
+ width:100%;padding:14px;border-radius:10px;
+ background:#374151;color:white;border:1px solid #4b5563;
+ font-size:16px;
+}
+.status{
+ text-align:center;padding:20px;
+ background:#374151;border-radius:14px;
+}
+.status h2{color:#facc15}
+.warning{
+ color:#fbbf24;font-size:14px;line-height:1.5;
+}
+button{
+ width:100%;padding:14px;border:0;
+ border-radius:10px;background:#facc15;
+ color:#111827;font-weight:bold;font-size:16px;
+}
+footer{text-align:center;color:#6b7280;font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">⚡</div>
+<h1>Svitlo Миколаїв</h1>
+<p>Графіки відключення електроенергії</p>
+</header>
+
+<div class="card">
+<label for="queue">Обери свою чергу:</label>
+<select id="queue">
+<option value="">Вибери чергу</option>
+<option>1.1</option>
+<option>1.2</option>
+<option>2.1</option>
+<option>2.2</option>
+<option>3.1</option>
+<option>3.2</option>
+<option>4.1</option>
+<option>4.2</option>
+<option>5.1</option>
+<option>5.2</option>
+<option>6.1</option>
+<option>6.2</option>
+</select>
+</div>
+
+<div class="card status">
+<h2 id="title">Твій графік</h2>
+<p id="date"></p>
+<div id="result">
+Обери чергу, щоб продовжити.
+</div>
+</div>
+
+<div class="card">
+<h3>📡 Оновлення графіків</h3>
+<p class="warning">
+Автоматичне отримання графіків ще не підключено.
+Не використовуй цей екран як підтвердження
+наявності електроенергії.
+</p>
+<button onclick="window.open('https://off.energy.mk.ua/','_blank')">
+Перевірити офіційний графік
+</button>
+</div>
+
+<footer>
+Svitlo Миколаїв © 2026
+</footer>
+
+<script>
+const date = new Date();
+document.getElementById('date').textContent =
+date.toLocaleDateString('uk-UA',{
+ day:'numeric',month:'long',year:'numeric'
+});
+
+document.getElementById('queue').addEventListener('change',function(){
+ const q=this.value;
+ document.getElementById('title').textContent =
+ q ? 'Твоя черга: '+q : 'Твій графік';
+ document.getElementById('result').textContent =
+ q ? 'Чергу '+q+' вибрано. Актуальний розклад перевіряй на офіційному сайті.' :
+ 'Обери чергу, щоб продовжити.';
+});
+</script>
+
+</body>
+</html>
